@@ -26,9 +26,16 @@ export function Code() {
       className={`${courierPrime.className} antialiased flex flex-col sm:flex-row h-full`}
     >
       {/* Left panel — never scrolls, image stays pinned */}
-      <div className="w-full sm:w-[20%] shrink-0 flex flex-col items-center pt-28 sm:pt-48 px-8">
-        <div className="relative w-[150px] h-[150px] sm:w-[280px] sm:h-[280px]">
-          <Image src="/profile-rounded.png" alt="Profile Image" fill />
+      <div className="w-full sm:w-[20%] shrink-0 flex flex-col items-center pt-28 sm:pt-48 px-8 sm:px-6 lg:px-8">
+        {/* Sized by the panel (20% of the viewport), capped at 280px, so it
+            never overflows when the window is narrowed (e.g. vertical tabs). */}
+        <div className="relative w-[150px] sm:w-full sm:max-w-[280px] aspect-square">
+          <Image
+            src="/profile-rounded.png"
+            alt="Profile Image"
+            fill
+            sizes="(min-width: 640px) 280px, 150px"
+          />
         </div>
       </div>
 
