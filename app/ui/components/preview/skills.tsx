@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import { SKILL_GROUPS } from "@/app/data/constants";
+import { SKILL_GROUPS } from "@/content/profile";
 import { Pill } from "./pill";
 import { SectionHeading } from "./section-heading";
 

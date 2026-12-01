@@ -13,7 +13,12 @@ import { Skills } from "./ui/components/preview/skills";
 import { EducationLanguages } from "./ui/components/preview/education-languages";
 import { ResumeCta } from "./ui/components/preview/cta";
 import { Code } from "./ui/components/code/code";
-import { ArrowUpRight } from "lucide-react";
+import { ContactLinks } from "./ui/components/preview/contact-links";
+import {
+  HEADLINE,
+  HERO_LINES,
+  NAME,
+} from "@/content/profile";
 
 export type ToggleValue = "Preview" | "Code";
 
@@ -135,6 +140,11 @@ export default function Home() {
             scrub: 0.3,
             pin: true,
             anticipatePin: 1,
+            // Rebuilt on resize, i.e. AFTER the triggers below exist. Refresh
+            // it first so their positions include this pin's 100vh spacer —
+            // otherwise the About logo crossfade fires a screen early and the
+            // corner logo turns white over the white hero.
+            refreshPriority: 1,
             snap: {
               snapTo: [0, 1],
               duration: { min: 0.1, max: 0.2 },
@@ -226,6 +236,11 @@ export default function Home() {
             scrub: 1,
             pin: true,
             anticipatePin: 1,
+            // Rebuilt on resize, i.e. AFTER the triggers below exist. Refresh
+            // it first so their positions include this pin's 100vh spacer —
+            // otherwise the About logo crossfade fires a screen early and the
+            // corner logo turns white over the white hero.
+            refreshPriority: 1,
             snap: {
               snapTo: [0, 1],
               duration: { min: 0.1, max: 0.2 },
@@ -321,7 +336,8 @@ export default function Home() {
         },
       });
       gsap.utils
-        .toArray<HTMLElement>("#experience-list li")
+        // Direct children only: each job also nests <li> bullets.
+        .toArray<HTMLElement>("#experience-list > li")
         .forEach((item) => {
           gsap
             .timeline({
@@ -676,50 +692,21 @@ export default function Home() {
           className="h-dvh flex flex-col items-center px-8 py-10 sm:px-10  w-full"
         >
           <div id="headline" className="absolute bottom-[10%] left-0 right-0">
-            <p className="skills-line text-5xl md:text-6xl font-bold text-black text-center">
-              Senior Frontend Engineer
-            </p>
-            <p className="skills-line text-5xl md:text-6xl font-bold text-black text-center">
-              React &middot; Next.js &middot; TypeScript
-            </p>
-            <p className="skills-line text-5xl md:text-6xl font-bold text-black text-center">
-              AI-Powered Products
-            </p>
+            <h1 className="sr-only">
+              {NAME}, {HEADLINE}
+            </h1>
+            {HERO_LINES.map((part) => (
+              <p
+                key={part}
+                aria-hidden
+                className="skills-line text-5xl md:text-6xl font-bold text-black text-center"
+              >
+                {part}
+              </p>
+            ))}
           </div>
           <div id="contact" className="shrink-0 text-center absolute bottom-8">
-            {/* <p className="text-black text-lg font-extralight">Seville, Spain</p> */}
-            <div className="flex flex-col-reverse sm:flex-row items-center gap-1 sm:gap-4">
-              <span className="text-black text-lg font-extralight flex items-center gap-1">
-                wuj890312@gmail.com{" "}
-                <a href="mailto:wuj890312@gmail.com" rel="noopener noreferrer">
-                  <ArrowUpRight className="font-extralight" size={18} />
-                </a>
-                <span className="text-3xl hidden sm:block">&middot;</span>
-              </span>
-              <span className="text-black text-lg font-extralight flex items-center gap-1">
-                Whatsapp
-                <a
-                  target="_blank"
-                  href={"https://wa.me/34695135544"}
-                  rel="noopener noreferrer"
-                >
-                  <ArrowUpRight size={18} />
-                </a>
-                <span className="text-3xl hidden sm:block">&middot;</span>
-              </span>
-              <span className="text-black text-lg font-extralight flex items-center gap-1">
-                LinkedIn
-                <a
-                  target="_blank"
-                  href={
-                    "https://www.linkedin.com/in/wilber-ulloa-jorge-868960a0/"
-                  }
-                  rel="noopener noreferrer"
-                >
-                  <ArrowUpRight size={18} />
-                </a>
-              </span>
-            </div>
+            <ContactLinks className="text-black" />
           </div>
         </div>
         <About />
