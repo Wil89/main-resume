@@ -340,3 +340,10 @@ export const LANGUAGES: Language[] = [
     level: "C1, professional working proficiency in daily async-first teams",
   },
 ];
+
+/**
+ * Personal note, not a professional claim — it doesn't come from the CV,
+ * so it can't contradict it. Shown in the Preview About section only.
+ */
+export const BEYOND_THE_CODE =
+  "Away from the keyboard I'm usually chasing the perfect espresso — slowly turning a coffee obsession into proper barista skills, one latte-art pour at a time. I'm a huge sports fan: baseball above all (die-hard New York Yankees supporter, still dreaming of a seat at Yankee Stadium) and football, with Real Madrid in my heart. And I don't just watch from the couch — working out and keeping a healthy life are part of the routine.";
