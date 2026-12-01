@@ -5,7 +5,7 @@ A scroll-driven, animated personal resume built with Next.js, GSAP, and Tailwind
 ## Screenshots
 
 ### Preview Mode
-The hero animates on scroll — logo and toggle slide to nav positions, headline scales up, then the about section pins and transitions into a contact form.
+The hero animates on scroll — logo and toggle slide to nav positions, headline scales up, then the about section pins with the profile summary.
 
 ![Preview mode](docs/preview-mode.png)
 
@@ -18,7 +18,6 @@ Slides in from the right. Left panel stays fixed (profile photo); right panel sc
 
 - **Scroll-driven animations** via GSAP ScrollTrigger — pinned sections, scrubbed timelines, and snap points
 - **Two resume modes** — Preview (design-forward) and Code (terminal-style), toggled with a slide animation
-- **Contact form reveal** — about text fades up, contact form rises from below the fold
 - **Logo crossfade** — black → white as the dark About section enters the viewport
 - **Independent panel scroll** in Code mode — image stays fixed, content panel scrolls without a visible scrollbar
 
@@ -38,21 +37,36 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Content
+
+Every professional claim on the site (headline, summary, experience, skills,
+education, languages, contact, CV link, `<title>`/OG metadata and JSON-LD) is
+rendered from a single typed file: [`content/profile.ts`](content/profile.ts).
+It mirrors the downloadable CV (`public/Wilber_Ulloa_Jorge_CV_EN.pdf`) word for
+word — edit the copy there, never inside components.
+
 ## Project Structure
 
 ```
+content/
+└── profile.ts                      # Single source of truth for all profile content
 app/
-├── page.tsx                        # Root — all GSAP scroll animations live here
-├── ui/components/
-│   ├── preview/
-│   │   ├── about.tsx               # About section (rendered by page.tsx)
-│   │   ├── contact.tsx             # Contact form (animated in from below)
-│   │   ├── nav-toggle.tsx          # Preview / Code toggle
-│   │   └── navbar.tsx
-│   └── code/
-│       ├── code.tsx                # Terminal resume layout
-│       ├── experience.tsx
-│       └── education.tsx
-└── data/
-    └── constants.ts                # Work experience and education data
+├── layout.tsx                      # Metadata (title, OG, Twitter) + Person JSON-LD
+├── page.tsx                        # Root — hero + all GSAP scroll animations
+└── ui/components/
+    ├── preview/
+    │   ├── about.tsx               # Profile summary + contact row
+    │   ├── contact-links.tsx       # Email · WhatsApp · LinkedIn row
+    │   ├── metrics.tsx             # Highlight stats + clients line
+    │   ├── experience-timeline.tsx # Experience (roles, sub-projects, bullets)
+    │   ├── skills.tsx              # Skill groups (pill switcher)
+    │   ├── education-languages.tsx
+    │   ├── cta.tsx                 # Availability + Download CV
+    │   └── nav-toggle.tsx          # Preview / Code toggle
+    └── code/
+        ├── code.tsx                # Terminal resume layout
+        ├── experience.tsx
+        └── education.tsx
 ```
+
+`next.config.ts` permanently redirects the old `/Wilber_Ulloa_CV.pdf` URL to the current CV.

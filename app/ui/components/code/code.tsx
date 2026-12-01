@@ -2,11 +2,17 @@ import Image from "next/image";
 import { Courier_Prime } from "next/font/google";
 import { Experience } from "./experience";
 import {
-  WORK_EXPERIENCES,
+  CONTACT,
   EDUCATION,
-  SKILL_GROUPS,
+  EXPERIENCE,
+  HEADLINE,
   LANGUAGES,
-} from "@/app/data/constants";
+  LOCATION,
+  SKILL_GROUPS,
+  SUMMARY,
+  WORK_MODE,
+  AVAILABILITY,
+} from "@/content/profile";
 import { Education } from "./education";
 
 const courierPrime = Courier_Prime({
@@ -37,41 +43,33 @@ export function Code() {
       >
         <div className="flex flex-col justify-start">
           <h2 className="text-neon-blue text-lg sm:text-xl font-bold">
-            Senior Frontend Engineer / React / Next.js / TypeScript / AI-Powered
-            Products
+            {HEADLINE}
           </h2>
           <ul className="border-l border-gray-400 pl-4 pr-0 mr-0 sm:pr-10 sm:pl-10 ml-2 sm:mx-4 my-4">
             <li className="text-neon-green text-lg sm:text-xl font-bold">
-              Seville, Spain
+              {LOCATION}
             </li>
             <li className="text-neon-green text-lg sm:text-xl font-bold">
-              +34 695 135 544
+              {WORK_MODE}
             </li>
             <li className="text-neon-green text-lg sm:text-xl font-bold">
-              wuj890312@gmail.com
+              {AVAILABILITY}
             </li>
             <li className="text-neon-green text-lg sm:text-xl font-bold">
-              linkedin.com/in/wilber-ulloa-jorge-868960a0
+              {CONTACT.phone}
+            </li>
+            <li className="text-neon-green text-lg sm:text-xl font-bold">
+              {CONTACT.email}
+            </li>
+            <li className="text-neon-green text-lg sm:text-xl font-bold">
+              {CONTACT.linkedinLabel}
             </li>
           </ul>
           <h2 className="text-neon-yellow text-lg sm:text-xl font-bold">
             Professional Summary
           </h2>
           <p className="text-lg sm:text-xl text-neon-blue font-bold border-l border-gray-400 py-2 pl-4 pr-0 ml-2 mr-0 sm:px-10 sm:mx-4 my-4">
-            Senior Frontend Engineer with 8+ years of experience building
-            high-quality web products — from fast-moving startups to platforms
-            serving enterprise clients including Walmart, DoorDash, UberEats,
-            Square, and Lightspeed. Specialises in React, Next.js, and
-            TypeScript, with deep experience in component architecture,
-            performance optimisation, and test-driven development. Comfortable
-            contributing across the full stack (Ruby on Rails, Python/Django,
-            Supabase) while keeping frontend quality as the primary craft. Most
-            recently delivered customer-facing AI agent infrastructure at
-            Woflow: MCP tool integrations, an agent configuration wizard, a
-            version-control system for agent snapshots, and a human-in-the-loop
-            data ingestion pipeline at enterprise scale. Proven in remote,
-            cross-functional teams and open to Senior Frontend Engineer roles —
-            remote or hybrid in Europe.
+            {SUMMARY}
           </p>
           <h2 className="text-neon-yellow text-lg sm:text-xl font-bold">
             Technical Skills
@@ -91,7 +89,7 @@ export function Code() {
             Professional Experience
           </h2>
           <div className="border-l border-gray-400 py-2 pl-4 pr-0 ml-2 mr-0 sm:px-10 sm:mx-4 my-2">
-            {WORK_EXPERIENCES.map((e) => (
+            {EXPERIENCE.map((e) => (
               <Experience key={e.id} {...e} />
             ))}
           </div>

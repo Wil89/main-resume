@@ -1,4 +1,4 @@
-import { EDUCATION, LANGUAGES } from "@/app/data/constants";
+import { EDUCATION, LANGUAGES } from "@/content/profile";
 import { SectionHeading } from "./section-heading";
 
 export function EducationLanguages() {
@@ -14,13 +14,13 @@ export function EducationLanguages() {
             {EDUCATION.map((e) => (
               <li key={e.id}>
                 <p className="text-gray-600 text-sm font-extralight tracking-wide">
-                  {e.dates} &middot; {e.location}
+                  {e.dates}
                 </p>
                 <h3 className="text-xl sm:text-2xl font-semibold text-white mt-1.5">
                   {e.title}
                 </h3>
                 <p className="text-gray-500 text-lg font-extralight mt-1">
-                  {e.centerName}
+                  {e.centerName}, {e.location}
                 </p>
               </li>
             ))}

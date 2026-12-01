@@ -1,4 +1,4 @@
-import { METRICS, ENTERPRISE_CLIENTS } from "@/app/data/constants";
+import { METRICS, CLIENTS_LINE } from "@/content/profile";
 
 export function Metrics() {
   return (
@@ -19,11 +19,8 @@ export function Metrics() {
         data-reveal
         className="mt-16 sm:mt-20 border-t border-gray-600/30 pt-8 text-center sm:text-left"
       >
-        <p className="text-gray-600 text-sm font-semibold uppercase tracking-[0.25em] mb-3">
-          Shipped for
-        </p>
-        <p className="text-gray-400 text-lg sm:text-xl font-extralight">
-          {ENTERPRISE_CLIENTS.join("  ·  ")}
+        <p className="text-gray-400 text-lg sm:text-xl font-extralight max-w-4xl">
+          {CLIENTS_LINE}
         </p>
       </div>
     </div>

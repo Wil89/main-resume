@@ -1,7 +1,13 @@
 "use client";
 
 import { ArrowUpRight, Download } from "lucide-react";
-import { CONTACT, CV_PDF_PATH } from "@/app/data/constants";
+import {
+  AVAILABILITY,
+  CONTACT,
+  CV,
+  LOCATION,
+  WORK_MODE,
+} from "@/content/profile";
 
 interface ResumeCtaProps {
   onViewCode: () => void;
@@ -17,10 +23,10 @@ export function ResumeCta({ onViewCode }: ResumeCtaProps) {
         data-reveal
         className="text-3xl sm:text-5xl font-bold text-white max-w-3xl leading-tight"
       >
-        {CONTACT.availability}
+        {AVAILABILITY}
       </p>
       <p data-reveal className="text-gray-500 text-lg font-extralight mt-4">
-        {CONTACT.workMode} &middot; Based in {CONTACT.location}
+        {LOCATION} &middot; {WORK_MODE}
       </p>
       <div
         data-reveal
@@ -33,8 +39,8 @@ export function ResumeCta({ onViewCode }: ResumeCtaProps) {
           Get in touch <ArrowUpRight size={18} />
         </a>
         <a
-          href={CV_PDF_PATH}
-          download="Wilber_Ulloa_CV.pdf"
+          href={CV.path}
+          download={CV.downloadName}
           className="flex items-center gap-1.5 border-1 border-gray-400 text-gray-300 font-semibold rounded-full py-3 px-7 hover:border-white hover:text-white transition-colors duration-300"
         >
           Download CV <Download size={18} />
